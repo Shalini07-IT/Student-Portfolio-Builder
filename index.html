@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PortfolioForge — Student Portfolio Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── Ambient background ── -->
+<div class="bg-orbs" aria-hidden="true">
+  <span class="orb orb-1"></span>
+  <span class="orb orb-2"></span>
+  <span class="orb orb-3"></span>
+</div>
+
+<!-- ── App Shell ── -->
+<div class="app-shell" id="appShell">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+        <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+        <path d="M8 22l6-12 4 8 3-5 3 9" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="bg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg>
+      <span class="brand-name">PortfolioForge</span>
+    </div>
+
+    <nav class="sidebar-nav" role="navigation" aria-label="Sections">
+      <button class="nav-item active" data-section="personal" aria-label="Personal Info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Personal</span>
+      </button>
+      <button class="nav-item" data-section="education" aria-label="Education">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10l-10-5L2 10l10 5 10-5z"/><path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/></svg>
+        <span>Education</span>
+      </button>
+      <button class="nav-item" data-section="skills" aria-label="Skills">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Skills</span>
+      </button>
+      <button class="nav-item" data-section="projects" aria-label="Projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        <span>Projects</span>
+      </button>
+      <button class="nav-item" data-section="experience" aria-label="Experience">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span>Experience</span>
+      </button>
+      <button class="nav-item" data-section="achievements" aria-label="Achievements">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M8.56 2.75l-1.1 3.66L4 7.76l3.46 1.35L8.56 12.5l1.1-3.39L13.12 7.76l-3.46-1.35z"/><path d="M17.8 10.7L22 12l-4.2 1.3v0"/><path d="M2 12l4.2-1.3v0L2 12z"/></svg>
+        <span>Achievements</span>
+      </button>
+      <button class="nav-item" data-section="contact" aria-label="Contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 12c-.64-2.36-.64-4.84 0-7.2a2 2 0 0 1 2-1.8h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L9.91 10a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>Contact</span>
+      </button>
+      <button class="nav-item" data-section="theme" aria-label="Theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg>
+        <span>Theme</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button class="btn-glass btn-sm" id="toggleDark" title="Toggle dark/light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <button class="btn-primary btn-sm" id="btnPreviewToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        Preview
+      </button>
+    </div>
+  </aside>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Header bar -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title">
+        <span class="section-breadcrumb" id="sectionBreadcrumb">Personal Info</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost btn-sm" id="btnClearAll" title="Clear all data">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+        </button>
+        <button class="btn-glass btn-sm" id="btnPrint" title="Export / Print">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Export
+        </button>
+        <button class="btn-primary btn-sm ripple" id="btnSave">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Save
+        </button>
+      </div>
+    </header>
+
+    <!-- ── FORM SECTIONS ── -->
+    <div class="sections-wrapper" id="sectionsWrapper">
+
+      <!-- ▸ Personal Info -->
+      <section class="form-section active" id="sec-personal">
+        <div class="section-header">
+          <h2 class="section-title">Personal Info</h2>
+          <p class="section-sub">Your identity, headline, and objective</p>
+        </div>
+        <div class="form-grid">
+          <div class="photo-upload-area" id="photoArea">
+            <input type="file" id="photoInput" accept="image/*" hidden/>
+            <div class="photo-placeholder" id="photoPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <span>Upload Photo</span>
+            </div>
+            <img id="photoPreview" alt="Profile" hidden/>
+            <button class="photo-change" id="photoChangeBtn" hidden>Change</button>
+          </div>
+          <div class="form-fields">
+            <div class="field-row">
+              <div class="field floating">
+                <input type="text" id="firstName" placeholder=" " autocomplete="given-name"/>
+                <label for="firstName">First Name</label>
+              </div>
+              <div class="field floating">
+                <input type="text" id="lastName" placeholder=" " autocomplete="family-name"/>
+                <label for="lastName">Last Name</label>
+              </div>
+            </div>
+            <div class="field floating">
+              <input type="text" id="headline" placeholder=" "/>
+              <label for="headline">Professional Headline</label>
+            </div>
+            <div class="field floating">
+              <input type="text" id="location" placeholder=" "/>
+              <label for="location">Location</label>
+            </div>
+          </div>
+        </div>
+        <div class="field floating mt-12">
+          <textarea id="objective" placeholder=" " rows="4"></textarea>
+          <label for="objective">Career Objective</label>
+        </div>
+        <div class="field-row mt-12">
+          <div class="field floating">
+            <input type="text" id="resumeTitle" placeholder=" "/>
+            <label for="resumeTitle">Resume Title / Target Role</label>
+          </div>
+          <div class="field floating">
+            <input type="text" id="website" placeholder=" "/>
+            <label for="website">Personal Website</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ▸ Education -->
+      <section class="form-section" id="sec-education">
+        <div class="section-header">
+          <h2 class="section-title">Education</h2>
+          <p class="section-sub">Degrees, institutions, and academic highlights</p>
+        </div>
+        <div id="educationList" class="dynamic-list"></div>
+        <button class="btn-add ripple" id="addEducation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Education
+        </button>
+      </section>
+
+      <!-- ▸ Skills -->
+      <section class="form-section" id="sec-skills">
+        <div class="section-header">
+          <h2 class="section-title">Skills</h2>
+          <p class="section-sub">Technical and soft skills with proficiency levels</p>
+        </div>
+        <div class="skills-columns">
+          <div class="skills-col">
+            <h3 class="col-heading">Technical Skills</h3>
+            <div id="techSkillsList" class="dynamic-list"></div>
+            <button class="btn-add ripple" id="addTechSkill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Tech Skill
+            </button>
+          </div>
+          <div class="skills-col">
+            <h3 class="col-heading">Soft Skills</h3>
+            <div id="softSkillsList" class="dynamic-list"></div>
+            <button class="btn-add ripple" id="addSoftSkill">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Soft Skill
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ▸ Projects -->
+      <section class="form-section" id="sec-projects">
+        <div class="section-header">
+          <h2 class="section-title">Projects</h2>
+          <p class="section-sub">Showcase your best work</p>
+        </div>
+        <div id="projectsList" class="dynamic-list"></div>
+        <button class="btn-add ripple" id="addProject">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Project
+        </button>
+      </section>
+
+      <!-- ▸ Experience -->
+      <section class="form-section" id="sec-experience">
+        <div class="section-header">
+          <h2 class="section-title">Experience</h2>
+          <p class="section-sub">Internships, part-time, and volunteer work</p>
+        </div>
+        <div id="experienceList" class="dynamic-list"></div>
+        <button class="btn-add ripple" id="addExperience">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Experience
+        </button>
+        <div class="section-divider"></div>
+        <h3 class="col-heading mt-12">Certifications</h3>
+        <div id="certsList" class="dynamic-list"></div>
+        <button class="btn-add ripple" id="addCert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Certification
+        </button>
+        <div class="section-divider"></div>
+        <h3 class="col-heading mt-12">Extracurricular Activities</h3>
+        <div id="extraList" class="dynamic-list"></div>
+        <button class="btn-add ripple" id="addExtra">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Activity
+        </button>
+      </section>
+
+      <!-- ▸ Achievements -->
+      <section class="form-section" id="sec-achievements">
+        <div class="section-header">
+          <h2 class="section-title">Achievements</h2>
+          <p class="section-sub">Awards, honors, and milestones</p>
+        </div>
+        <div id="achievementsList" class="dynamic-list"></div>
+        <button class="btn-add ripple" id="addAchievement">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Achievement
+        </button>
+      </section>
+
+      <!-- ▸ Contact -->
+      <section class="form-section" id="sec-contact">
+        <div class="section-header">
+          <h2 class="section-title">Contact &amp; Social</h2>
+          <p class="section-sub">How people can reach you</p>
+        </div>
+        <div class="form-grid-2">
+          <div class="field floating">
+            <input type="email" id="email" placeholder=" "/>
+            <label for="email">Email Address</label>
+          </div>
+          <div class="field floating">
+            <input type="tel" id="phone" placeholder=" "/>
+            <label for="phone">Phone Number</label>
+          </div>
+          <div class="field floating">
+            <input type="url" id="linkedin" placeholder=" "/>
+            <label for="linkedin">LinkedIn URL</label>
+          </div>
+          <div class="field floating">
+            <input type="url" id="github" placeholder=" "/>
+            <label for="github">GitHub URL</label>
+          </div>
+          <div class="field floating">
+            <input type="url" id="twitter" placeholder=" "/>
+            <label for="twitter">Twitter / X URL</label>
+          </div>
+          <div class="field floating">
+            <input type="url" id="portfolio" placeholder=" "/>
+            <label for="portfolio">Other Portfolio URL</label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ▸ Theme -->
+      <section class="form-section" id="sec-theme">
+        <div class="section-header">
+          <h2 class="section-title">Theme &amp; Style</h2>
+          <p class="section-sub">Customize your portfolio's look and feel</p>
+        </div>
+
+        <div class="theme-block">
+          <h3 class="col-heading">Color Palette</h3>
+          <div class="palette-grid" id="paletteGrid">
+            <button class="palette-swatch active" data-palette="violet-cyan" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)" title="Violet Cyan"></button>
+            <button class="palette-swatch" data-palette="rose-orange" style="background:linear-gradient(135deg,#e11d48,#ea580c)" title="Rose Orange"></button>
+            <button class="palette-swatch" data-palette="emerald-teal" style="background:linear-gradient(135deg,#059669,#0891b2)" title="Emerald Teal"></button>
+            <button class="palette-swatch" data-palette="amber-red" style="background:linear-gradient(135deg,#d97706,#dc2626)" title="Amber Red"></button>
+            <button class="palette-swatch" data-palette="indigo-pink" style="background:linear-gradient(135deg,#4f46e5,#db2777)" title="Indigo Pink"></button>
+            <button class="palette-swatch" data-palette="slate-blue" style="background:linear-gradient(135deg,#475569,#2563eb)" title="Slate Blue"></button>
+          </div>
+        </div>
+
+        <div class="theme-block">
+          <h3 class="col-heading">Font Style</h3>
+          <div class="font-grid" id="fontGrid">
+            <button class="font-chip active" data-font="inter" style="font-family:Inter">Inter</button>
+            <button class="font-chip" data-font="playfair" style="font-family:'Playfair Display'">Playfair</button>
+            <button class="font-chip" data-font="mono" style="font-family:monospace">Monospace</button>
+          </div>
+        </div>
+
+        <div class="theme-block">
+          <h3 class="col-heading">Layout Style</h3>
+          <div class="layout-grid" id="layoutGrid">
+            <button class="layout-chip active" data-layout="classic">Classic</button>
+            <button class="layout-chip" data-layout="sidebar">Sidebar</button>
+            <button class="layout-chip" data-layout="minimal">Minimal</button>
+          </div>
+        </div>
+
+        <div class="theme-block">
+          <h3 class="col-heading">Background Pattern</h3>
+          <div class="pattern-grid" id="patternGrid">
+            <button class="pattern-chip active" data-pattern="none">None</button>
+            <button class="pattern-chip" data-pattern="dots">Dots</button>
+            <button class="pattern-chip" data-pattern="grid">Grid</button>
+            <button class="pattern-chip" data-pattern="waves">Waves</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /sections-wrapper -->
+  </main>
+
+  <!-- ══ LIVE PREVIEW ══ -->
+  <aside class="preview-panel" id="previewPanel">
+    <div class="preview-topbar">
+      <span class="preview-label">Live Preview</span>
+      <div class="preview-actions">
+        <button class="btn-ghost btn-xs" id="btnFullPreview" title="Full screen preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
+        <button class="btn-ghost btn-xs" id="btnClosePreview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="preview-scroll">
+      <div class="portfolio-output" id="portfolioOutput"></div>
+    </div>
+  </aside>
+</div><!-- /app-shell -->
+
+<!-- ══ FULL PREVIEW MODAL ══ -->
+<div class="full-preview-modal" id="fullPreviewModal" hidden>
+  <div class="fpm-bar">
+    <span>Portfolio Preview</span>
+    <button class="btn-ghost btn-sm" id="btnCloseFPM">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      Close
+    </button>
+  </div>
+  <div class="fpm-body">
+    <div class="portfolio-output-full" id="portfolioOutputFull"></div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+<!-- ══ PRINT AREA ══ -->
+<div id="printArea" class="print-only"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
